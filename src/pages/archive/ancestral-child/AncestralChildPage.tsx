@@ -1,8 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Calendar, Moon, Check, Compass, Heart, Crown, Key, Eye, Sparkles, Sprout, ArrowRight } from "lucide-react";
-import { Section, Button, FadeIn } from "../components/Common";
-import { TEACHABLE_ANCESTRAL_CHILD_COURSE_URL } from "../constants/teachableCourse";
+import { Section, Button, FadeIn } from "../../../components/Common";
+import { TEACHABLE_ANCESTRAL_CHILD_COURSE_URL } from "../../../constants/teachableCourse";
 
 export const AncestralChildPage: React.FC = () => {
   // Layered colors representing clay, camel, terracotta, and sand

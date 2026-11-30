@@ -72,6 +72,273 @@
 }
 
 @layer utilities {
+  .hero-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* Type and spacing follow screen height too, so a hero fits one screen. */
+  .hero-title {
+    font-size: clamp(2.5rem, min(8vw, 9.5svh), 6.5rem);
+    line-height: 0.92;
+  }
+
+  .hero-quote {
+    font-size: clamp(1.05rem, min(4.6vw, 3.2svh), 1.75rem);
+  }
+
+  /* Heroes: a modest headline with air between the blocks. */
+  .home-hero.hero-stack {
+    gap: clamp(0.9rem, 3.2svh, 2.25rem);
+  }
+
+  .home-hero-title {
+    font-size: clamp(2.35rem, min(9.5vw, 6.8svh), 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+    max-width: 7em;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.5rem, min(11vw, 8svh), 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.005em;
+  }
+
+  .home-hero-quote {
+    font-size: clamp(1rem, min(4.4vw, 2.4svh), 1.35rem);
+    text-wrap: balance;
+  }
+
+  /* Hero buttons sit side by side at every width. */
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 100%;
+    padding-top: clamp(0.25rem, 1.5svh, 1rem);
+  }
+
+  .hero-actions button {
+    padding: 1rem 2rem;
+    letter-spacing: 0.3em;
+  }
+
+  @media (min-width: 768px) {
+    .hero-actions.md\:justify-start {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hero-actions button {
+      padding: 0.9rem 0.9rem;
+      letter-spacing: 0.14em;
+      font-size: 9px;
+    }
+  }
+
+  .scroll-hint {
+    display: inline-flex;
+    padding: 0.25rem;
+    transition: color 0.4s ease;
+    animation: scroll-float 3.2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-float {
+    0%, 100% { translate: 0 -3px; }
+    50% { translate: 0 7px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+      animation: none;
+    }
+  }
+
+  .hero-stack {
+    gap: clamp(0.7rem, 2.4svh, 1.75rem);
+  }
+
+  @media (max-height: 700px) {
+    .hero-stack button {
+      padding-block: 0.85rem;
+    }
+  }
+
+  /* Cards lift and catch a soft light on hover. */
+  .premium-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.6);
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+  }
+
+  .premium-card:hover,
+  .premium-card:focus-visible {
+    translate: 0 -8px;
+    box-shadow: 0 40px 80px -28px rgba(0, 0, 0, 0.7);
+  }
+
+  .hero-stack button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .premium-card::after,
+  .hero-stack button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
+    translate: -100% 0;
+    pointer-events: none;
+  }
+
+  .premium-card:hover::after,
+  .hero-stack button:hover::after {
+    translate: 100% 0;
+    transition: translate 1s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .premium-card {
+      transition: none;
+    }
+
+    .premium-card::after,
+    .hero-stack button::after {
+      display: none;
+    }
+  }
+
+  /* Home page sections: one screen each, with type that follows screen height. */
+  .screen-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: clamp(7.25rem, 14svh, 8.5rem);
+    padding-bottom: clamp(1.25rem, 3svh, 3.5rem);
+  }
+
+  .screen-title {
+    font-size: clamp(2.75rem, min(11vw, 9svh), 6rem);
+    line-height: 0.92;
+  }
+
+  .screen-heading {
+    font-size: clamp(2.25rem, min(9vw, 7.5svh), 4.5rem);
+  }
+
+  .screen-quote {
+    font-size: clamp(1.05rem, min(5vw, 2.6svh), 1.75rem);
+    line-height: 1.4;
+  }
+
+  .screen-body {
+    font-size: clamp(0.8125rem, min(4vw, 1.65svh, 1.35vw + 0.1rem), 1.125rem);
+    line-height: 1.65;
+  }
+
+  .screen-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2.2svh, 2.25rem);
+  }
+
+  @media (max-height: 760px) {
+    .screen-section button {
+      padding-block: 0.85rem;
+    }
+
+    @media (min-width: 1024px) {
+      .screen-optional {
+        display: none;
+      }
+    }
+  }
+
+  .screen-tail {
+    flex-shrink: 0;
+    height: clamp(3rem, 11svh, 7rem);
+  }
+
+  /* Larger, airier reading text for the home page story sections. */
+  .reading-body {
+    font-size: clamp(0.95rem, min(4.2vw, 2.05svh, 1.35vw + 0.1rem), 1.2rem);
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .airy-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 4.5svh, 3.5rem);
+  }
+
+  /* Faint drifting motes. */
+  .speck {
+    position: absolute;
+    border-radius: 9999px;
+    background: #12705a;
+    box-shadow: 0 0 8px 2px rgba(18, 112, 90, 0.35);
+    opacity: 0;
+    animation: speck-drift ease-in-out infinite;
+  }
+
+  .speck-light {
+    background: #f5f2ed;
+    box-shadow: 0 0 8px 2px rgba(245, 242, 237, 0.35);
+  }
+
+  @keyframes speck-drift {
+    0%, 100% { translate: 0 0; opacity: calc(var(--speck-opacity) * 0.35); }
+    33% { translate: 26px -38px; }
+    50% { opacity: var(--speck-opacity); }
+    66% { translate: -18px -66px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .speck {
+      animation: none;
+      opacity: var(--speck-opacity);
+    }
+  }
+
+  /* Itinerary: the chosen day eases in. */
+  .day-enter {
+    animation: day-enter 0.45s ease-out;
+  }
+
+  @keyframes day-enter {
+    from { opacity: 0; translate: 0 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .day-enter {
+      animation: none;
+    }
+  }
+
+  /* Hero photos fade into the green through a mask, so there is no visible edge. */
+  .hero-photo {
+    opacity: 0.55;
+    mask-image: linear-gradient(to top, transparent, black 65%);
+  }
+
+  .hero-photo-animated {
+    filter: brightness(0.9) saturate(0.9);
+  }
+
+  @media (min-width: 768px) {
+    .hero-photo {
+      opacity: 0.82;
+      mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.55) 30%, black 70%);
+    }
+  }
+
   .oval-mask {
     clip-path: ellipse(40% 50% at 50% 50%);
   }
