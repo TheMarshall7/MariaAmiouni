@@ -30,7 +30,7 @@ export const BookingPage: React.FC = () => {
         accent="time with Maria."
         quote={'"A space held in truth, where your evolution is witnessed and your becoming is honored."'}
         text="45 minutes · complimentary. Clarify your path and next steps, with no obligation."
-        backdrop={<FloatingSpecks tone="light" count={48} spread={30} />}
+        backdrop={<FloatingSpecks tone="light" count={76} spread={32} />}
         actions={
           <a href="#calendar" className="contents">
             <Button variant="sage">Choose a Time</Button>
@@ -44,7 +44,7 @@ export const BookingPage: React.FC = () => {
       />
 
       <Screen id="calendar" className="bg-forest px-4 sm:px-8 border-t border-cream/10">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container relative z-10 mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-sm bg-white shadow-2xl">
             <iframe
               key={calendarId}
@@ -57,6 +57,8 @@ export const BookingPage: React.FC = () => {
             />
           </div>
         </div>
+        {/* Kept after the calendar in the markup so the screen fitting measures the calendar. */}
+        <FloatingSpecks tone="light" count={90} spread={22} />
       </Screen>
 
       <section className="bg-paper py-24 px-8 text-center border-t border-ink/5">
