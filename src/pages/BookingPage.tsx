@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail } from "lucide-react";
 import { Button } from "../components/Common";
 import { Hero } from "../components/Hero";
 import { Screen } from "../components/Screen";
@@ -43,7 +43,7 @@ export const BookingPage: React.FC = () => {
         }
       />
 
-      <Screen id="calendar" className="bg-forest px-4 sm:px-8 border-t border-cream/10">
+      <Screen id="calendar" className="bg-forest px-4 sm:px-8" tail>
         <div className="container relative z-10 mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-sm bg-white shadow-2xl">
             <iframe
@@ -61,14 +61,25 @@ export const BookingPage: React.FC = () => {
         <FloatingSpecks tone="light" count={90} spread={22} />
       </Screen>
 
-      <section className="bg-paper py-24 px-8 text-center border-t border-ink/5">
-        <div className="container mx-auto max-w-xl">
-          <p className="text-ink/50 font-light italic text-sm">
-            Can't find a suitable time? Reach out directly at{" "}
-            <a href="mailto:mariaamiouni@gmail.com" className="text-forest hover:underline font-semibold font-serif not-italic">
-              mariaamiouni@gmail.com
-            </a>
+      <section className="bg-cream py-24 md:py-28 px-6 sm:px-8 text-center">
+        <div className="container mx-auto flex max-w-3xl flex-col items-center">
+          <p className="text-3xl md:text-5xl font-serif italic text-forest leading-snug text-balance">
+            Can't find a suitable time?
           </p>
+          <div aria-hidden className="my-7 h-px w-16 bg-forest/25" />
+          <p className="text-lg font-light text-ink/75">Reach out directly at</p>
+          <a
+            href="mailto:mariaamiouni@gmail.com"
+            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-sm bg-forest px-5 sm:px-8 py-4 text-cream transition-colors duration-500 hover:bg-ink"
+          >
+            <Mail aria-hidden className="w-4 h-4 shrink-0 text-sage" strokeWidth={1.25} />
+            <span className="break-all text-sm sm:text-base tracking-[0.08em]">mariaamiouni@gmail.com</span>
+            <ArrowRight
+              aria-hidden
+              className="hidden sm:block w-4 h-4 shrink-0 transition-transform duration-500 group-hover:translate-x-1"
+              strokeWidth={1.25}
+            />
+          </a>
         </div>
       </section>
     </main>
