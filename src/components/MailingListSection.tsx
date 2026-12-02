@@ -43,7 +43,8 @@ export const MailingListSection: React.FC<MailingListSectionProps> = ({ pilgrima
   const formLabel = isPilgrimage ? "Your email" : "Your details";
 
   return (
-    <Screen id={isPilgrimage ? "waitlist" : undefined} className="px-4 sm:px-8 bg-cream">
+    <>
+    <Screen id={isPilgrimage ? "waitlist" : undefined} className="px-4 sm:px-8 bg-cream" tail>
       <FloatingSpecks topLeft={16} />
 
       <div className="container mx-auto w-full max-w-6xl relative z-10">
@@ -136,5 +137,8 @@ export const MailingListSection: React.FC<MailingListSectionProps> = ({ pilgrima
         </FadeIn>
       </div>
     </Screen>
+    {/* Extra room before the footer. */}
+    <div aria-hidden className="-mt-px h-[clamp(3rem,9svh,6rem)] bg-cream" />
+    </>
   );
 };

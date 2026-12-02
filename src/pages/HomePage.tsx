@@ -79,8 +79,8 @@ export const HomePage: React.FC = () => {
       {/* HUMAN DESIGN SECTION - WHITE */}
       <Screen className="bg-cream overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-full bg-forest/5 skew-x-12 translate-x-1/4"></div>
-        <div className="container mx-auto max-w-7xl px-8 relative z-10 text-ink">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="container mx-auto max-w-7xl px-8 md:px-12 lg:px-16 relative z-10 text-ink">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-10 lg:gap-16 items-center">
             <FadeIn className="airy-stack">
               <div className="space-y-3">
                 <p className="text-forest tracking-[0.5em] uppercase font-semibold text-[10px]">Energetic Architecture</p>
@@ -112,7 +112,7 @@ export const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.5 }}
-              className="relative w-full max-w-[min(32rem,76svh)] mx-auto"
+              className="relative w-full max-w-[min(38rem,82svh)] mx-auto"
             >
               <BlueprintWheel />
             </motion.div>

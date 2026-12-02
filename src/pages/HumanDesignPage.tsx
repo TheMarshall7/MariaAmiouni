@@ -68,7 +68,7 @@ export const HumanDesignPage: React.FC = () => {
         accent="design"
         quote={'"You have always operated differently. Made decisions differently. Needed things others didn\'t seem to need."'}
         text="And somewhere along the way you were told that was the problem. It wasn't. It was your design."
-        image={{ src: "/_273.jpg", alt: "Human Design" }}
+        image={{ src: "/_273.jpg", alt: "Human Design", alignTop: true }}
         actions={
           <>
             <a href="#offerings" className="contents">
@@ -84,7 +84,7 @@ export const HumanDesignPage: React.FC = () => {
       />
 
       {/* MARIA'S NARRATIVE */}
-      <Screen className="bg-white px-8 text-ink">
+      <Screen className="bg-white px-8 text-ink" tail>
         <FloatingSpecks count={40} spread={16} />
         <div className="container mx-auto max-w-6xl relative z-10">
           <FadeIn className="airy-stack text-center">
@@ -92,31 +92,34 @@ export const HumanDesignPage: React.FC = () => {
               A Path of Remembrance
             </span>
 
-            <p className="text-4xl md:text-6xl font-serif italic text-forest leading-[1.25] text-balance max-w-5xl mx-auto">
+            <p className="text-4xl md:text-6xl font-serif italic text-forest leading-[1.25] text-balance max-w-5xl mx-auto pb-[clamp(0.5rem,4svh,3rem)]">
               "Human Design gave me a language for what I had always felt but couldn't defend."
             </p>
 
-            <div className="w-24 h-px bg-forest/20 mx-auto"></div>
-
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-20 text-left text-lg lg:text-xl font-light leading-relaxed text-ink/85 font-sans">
+            <div className="grid md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-12 lg:gap-16 max-w-5xl mx-auto text-left text-lg font-light leading-[1.8] text-ink/85 text-pretty">
               <p>
                 It showed me why I was exhausted by the way I was working, why certain relationships drained me, and why I kept overriding my own knowing. It gave me permission to operate in alignment with the natural cycles of my energy body.
               </p>
-              <div className="space-y-6">
-                <p className="font-serif italic text-forest text-2xl lg:text-3xl leading-snug">
-                  It wasn't a personality test. It was a homecoming.
-                </p>
-                <p>
-                  That's what I want to give you. Not more mental rules to remember, but a remembering of how you were already built to navigate this life with clarity and self-trust.
-                </p>
-              </div>
+              <div aria-hidden className="hidden md:block w-px bg-forest/20" />
+              <p>
+                That's what I want to give you. Not more mental rules to remember, but a remembering of how you were already built to navigate this life with clarity and self-trust.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center gap-5 pt-[clamp(1rem,5svh,3.5rem)]">
+              <span aria-hidden className="hidden md:block h-px w-10 shrink-0 bg-forest/30" />
+              <p className="font-serif italic text-forest text-2xl lg:text-3xl leading-snug text-balance">
+                It wasn't a personality test. It was a homecoming.
+              </p>
+              <span aria-hidden className="hidden md:block h-px w-10 shrink-0 bg-forest/30" />
             </div>
           </FadeIn>
         </div>
       </Screen>
 
       {/* ENERGY TYPES GRID - EXTRA PREMIUM DARK STAGGERED PANELS */}
-      <section id="types" className="bg-[#012f27] px-8 pt-32 pb-28 text-cream relative">
+      <section id="types" className="bg-[#012f27] px-8 pt-32 pb-28 text-cream relative overflow-hidden">
+        <FloatingSpecks tone="light" count={28} spread={14} />
         <div className="absolute inset-0 pointer-events-none opacity-30">
           <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-sage/5 rounded-full blur-[160px]"></div>
           <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cream/3 rounded-full blur-[140px]"></div>
