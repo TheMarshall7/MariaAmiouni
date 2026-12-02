@@ -19,12 +19,33 @@ export const Screen: React.FC<ScreenProps> = ({ children, className = "", id, ta
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // Gently reveal the section as it scrolls into view.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const content = contentRef.current;
+    if (!section || !content || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    content.classList.add("reveal");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          content.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const content = contentRef.current;
     if (!section || !content) return;
 
-    const inner = content.firstElementChild as HTMLElement | null;
+    // Measure the real content, skipping decorative layers that are absolutely positioned.
+    const inner = ([...content.children] as HTMLElement[]).find((el) => getComputedStyle(el).position !== "absolute") ?? null;
     let fittedHeight = 0;
 
     const fit = () => {

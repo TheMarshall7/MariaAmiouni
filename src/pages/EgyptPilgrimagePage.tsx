@@ -81,15 +81,14 @@ export const EgyptPilgrimagePage: React.FC = () => (
 
     {/* OVERVIEW */}
     <Screen className="bg-cream px-6 sm:px-8 text-ink">
-      <FloatingSpecks count={32} spread={10} />
       <div className="container mx-auto max-w-6xl relative z-10">
-        <FadeIn className="airy-stack">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-end">
-            <h2 className="text-4xl sm:text-5xl xl:text-6xl font-semibold uppercase text-center lg:text-left">
-              <span className="block whitespace-nowrap not-italic font-semibold">Through the</span>
-              <span className="font-serif italic text-forest lowercase font-light block text-balance">mother of the world</span>
+        <FadeIn className="flex flex-col gap-[clamp(2rem,6svh,4.5rem)]">
+          <div className="grid lg:grid-cols-[5fr_6fr] gap-8 lg:gap-20 items-start">
+            <h2 className="text-4xl sm:text-5xl xl:text-6xl font-semibold uppercase leading-[1.02] text-center lg:text-left">
+              <span className="block">Through the</span>
+              <span className="block font-serif italic text-forest lowercase font-light text-balance">mother of the world</span>
             </h2>
-            <div className="space-y-5 text-lg font-light leading-relaxed text-ink/85 text-pretty">
+            <div className="space-y-5 text-lg font-light leading-relaxed text-ink/85 text-pretty lg:pt-2">
               <p>
                 Join Maria Amiouni on a journey through Egypt's most sacred landscapes. From the Great Pyramids and
                 ancient temples to the timeless Nile, this pilgrimage is designed to deepen your connection with history,
@@ -102,30 +101,36 @@ export const EgyptPilgrimagePage: React.FC = () => (
             </div>
           </div>
 
-          {/* The route */}
-          <ol className="relative grid md:grid-cols-3 gap-8 md:gap-6 text-center">
-            <span aria-hidden className="hidden md:block absolute top-[7px] left-[16.66%] right-[16.66%] h-px bg-forest/25" />
-            {EGYPT_ROUTE.map((stop) => (
-              <li key={stop.city} className="relative flex flex-col items-center gap-3">
-                <span aria-hidden className="w-[15px] h-[15px] rounded-full border border-forest bg-cream flex items-center justify-center">
-                  <span className="w-[5px] h-[5px] rounded-full bg-forest" />
-                </span>
-                <span className="text-3xl md:text-4xl font-serif italic text-forest">{stop.city}</span>
-                <span className="text-[10px] tracking-[0.3em] uppercase font-semibold text-ink/55">{stop.note}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="rounded-sm bg-white/70 ring-1 ring-forest/10 shadow-[0_30px_70px_-45px_rgba(2,69,59,0.45)]">
+            {/* The route */}
+            <ol className="relative grid md:grid-cols-3 gap-8 md:gap-6 px-6 pt-10 pb-8 text-center">
+              <span aria-hidden className="hidden md:block absolute top-[calc(2.5rem+7px)] left-[16.66%] right-[16.66%] h-px bg-gradient-to-r from-forest/10 via-forest/35 to-forest/10" />
+              {EGYPT_ROUTE.map((stop) => (
+                <li key={stop.city} className="group relative flex flex-col items-center gap-3">
+                  <span aria-hidden className="w-[15px] h-[15px] rounded-full border border-forest bg-cream flex items-center justify-center transition-transform duration-500 group-hover:scale-125">
+                    <span className="w-[5px] h-[5px] rounded-full bg-forest" />
+                  </span>
+                  <span className="text-3xl md:text-4xl font-serif italic text-forest">{stop.city}</span>
+                  <span className="text-[10px] tracking-[0.3em] uppercase font-semibold text-ink/55">{stop.note}</span>
+                </li>
+              ))}
+            </ol>
 
-          <dl className="grid grid-cols-2 md:grid-cols-4 border-y border-forest/20">
-            {EGYPT_FACTS.map((fact) => (
-              <div key={fact.label} className="py-6 px-3 text-center md:border-l md:first:border-l-0 border-forest/15">
-                <dt className="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/50 mb-2">{fact.label}</dt>
-                <dd className="text-xl lg:text-2xl font-serif italic text-forest">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+            <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-forest/10">
+              {EGYPT_FACTS.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="px-4 py-6 text-center border-forest/10 [&:nth-child(2n)]:border-l md:border-l md:first:border-l-0 [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0 transition-colors duration-500 hover:bg-forest/[0.04]"
+                >
+                  <dt className="text-[10px] tracking-[0.3em] uppercase font-bold text-ink/50 mb-2">{fact.label}</dt>
+                  <dd className="text-lg lg:text-2xl font-serif italic text-forest whitespace-nowrap">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </FadeIn>
       </div>
+      <FloatingSpecks count={32} spread={10} />
     </Screen>
 
     {/* PHOTOS */}
