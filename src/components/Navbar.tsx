@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Mentorship", path: "/mentorship" },
+    { name: "Unhookable", path: "/unhookable" },
     { name: "Pilgrimage", path: "/pilgrimage" },
     { name: "Human Design", path: "/human-design" },
   ];
@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
         <div className="container mx-auto flex justify-between items-center">
           <Link
             to="/"
-            aria-label="Maria Amiouni — Home"
+            aria-label="Maria Amiouni, Home"
             className="relative z-50 flex h-[50px] w-[min(100vw-10rem,240px)] shrink-0 items-center"
           >
             <img
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
             />
           </Link>
 
-          <div className={`hidden md:flex items-center gap-12 text-[10px] tracking-[0.4em] uppercase font-bold transition-colors duration-700 ${
+          <div className={`hidden lg:flex items-center gap-6 xl:gap-12 whitespace-nowrap text-[10px] tracking-[0.4em] uppercase font-bold transition-colors duration-700 ${
             scrolled ? "text-ink/70" : (isDarkPage ? "text-cream/90" : "text-ink/70")
           }`}>
             {navLinks.map((link) => {
@@ -133,7 +133,7 @@ export const Navbar: React.FC = () => {
               );
             })}
             <Link 
-              to="/ancestral-child" 
+              to="/inner-library" 
               className={`flex items-center gap-2 px-6 py-3 border transition-all duration-500 ${
                 scrolled 
                   ? "border-forest/20 hover:bg-forest hover:text-white" 
@@ -142,16 +142,18 @@ export const Navbar: React.FC = () => {
                       : "border-forest/20 hover:bg-forest hover:text-white")
               }`}
             >
-              The Ancestral Child
+              Inner Library
               <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
 
           <button 
-            className={`relative z-50 md:hidden p-2 transition-colors duration-700 ${
+            className={`relative z-50 lg:hidden p-2 transition-colors duration-700 ${
               isOpen ? "text-cream" : (scrolled ? "text-ink" : (isDarkPage ? "text-cream" : "text-ink"))
             }`}
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -184,13 +186,13 @@ export const Navbar: React.FC = () => {
                         to="/pilgrimage/france" 
                         className="text-2xl font-serif italic tracking-wide text-cream hover:text-sage transition-colors"
                       >
-                        — France
+                        France
                       </Link>
                       <Link 
                         to="/pilgrimage/egypt" 
                         className="text-2xl font-serif italic tracking-wide text-cream hover:text-sage transition-colors"
                       >
-                        — Egypt
+                        Egypt
                       </Link>
                     </div>
                   </motion.div>
@@ -216,10 +218,10 @@ export const Navbar: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
               >
                 <Link 
-                  to="/ancestral-child" 
+                  to="/inner-library" 
                   className="px-10 py-5 border border-cream/20 text-[10px] tracking-widest uppercase font-bold hover:bg-cream hover:text-forest transition-all"
                 >
-                  The Ancestral Child
+                  Inner Library
                 </Link>
               </motion.div>
           </motion.div>

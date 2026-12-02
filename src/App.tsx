@@ -7,11 +7,12 @@ import { MentorshipPage } from "./pages/Pages";
 import { FrancePilgrimagePage } from "./pages/FrancePilgrimagePage";
 import { EgyptPilgrimagePage } from "./pages/EgyptPilgrimagePage";
 import { HumanDesignPage } from "./pages/HumanDesignPage";
-import { AncestralChildPage } from "./pages/AncestralChildPage";
+import { InnerLibraryPage } from "./pages/InnerLibraryPage";
 import { BookingPage } from "./pages/BookingPage";
 import { ContactPage } from "./pages/ContactPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import TermsPage from "./pages/TermsPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -45,13 +46,17 @@ function App() {
           <Route path="/pilgrimage" element={<Navigate to="/pilgrimage/france" replace />} />
           <Route path="/pilgrimage/france" element={<FrancePilgrimagePage />} />
           <Route path="/pilgrimage/egypt" element={<EgyptPilgrimagePage />} />
-          <Route path="/mentorship" element={<MentorshipPage />} />
+          <Route path="/unhookable" element={<MentorshipPage />} />
+          <Route path="/mentorship" element={<Navigate to="/unhookable" replace />} />
           <Route path="/human-design" element={<HumanDesignPage />} />
-          <Route path="/ancestral-child" element={<AncestralChildPage />} />
+          <Route path="/inner-library" element={<InnerLibraryPage />} />
+          <Route path="/ancestral-child" element={<Navigate to="/inner-library" replace />} />
           <Route path="/booking" element={<BookingPage />} />
+          <Route path="/booking/:kind" element={<BookingPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </Router>

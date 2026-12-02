@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import { Button, FadeIn } from "../components/Common";
+import { Hero } from "../components/Hero";
 import { MailingListSection } from "../components/MailingListSection";
+import { Screen } from "../components/Screen";
 
 type SanctuaryMedia =
   | { kind: "image"; src: string; alt: string }
@@ -40,15 +42,15 @@ const SanctuaryGallery: React.FC = () => {
   ];
 
   return (
-    <section className="bg-cream py-48 px-8 text-ink relative">
+    <Screen className="bg-cream px-8 text-ink relative">
       <div className="container mx-auto">
-        <div className="text-center mb-32">
+        <div className="text-center mb-10">
           <p className="text-forest tracking-[0.4em] uppercase font-bold text-[10px] mb-8">Sacred Space</p>
           <h2 className="text-6xl md:text-7xl font-serif italic text-ink uppercase">The Sanctuary.</h2>
           <div className="w-24 h-px bg-forest/20 mx-auto mt-12"></div>
         </div>
 
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
             {items.map((x, i) => (
               <motion.a
@@ -58,9 +60,7 @@ const SanctuaryGallery: React.FC = () => {
                   e.preventDefault();
                   setActive(x);
                 }}
-                className={`group relative overflow-hidden block ${
-                  i === 0 ? "aspect-[4/5]" : i === 1 ? "aspect-square" : i === 2 ? "aspect-video" : i === 3 ? "aspect-[4/5]" : i === 4 ? "aspect-square" : "aspect-[3/4]"
-                }`}
+                className="group relative overflow-hidden block aspect-[4/3]"
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -78,69 +78,36 @@ const SanctuaryGallery: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </Screen>
   );
 };
 
 export const FrancePilgrimagePage: React.FC = () => {
   return (
     <main className="bg-paper overflow-hidden">
-      {/* HERO — aligned with Egypt pilgrimage (split bg, image right, text left) */}
-      <section className="relative min-h-[90vh] flex items-center bg-forest overflow-hidden pt-36 pb-20 px-8 text-cream">
-        <div className="absolute inset-0 z-0 flex flex-col md:flex-row-reverse">
-          <div className="w-full md:w-1/2 relative h-full min-h-[40vh] md:min-h-0">
-            <img
-              src="/_310.jpg"
-              alt="France pilgrimage"
-              className="w-full h-full object-cover grayscale-[12%] opacity-75 md:opacity-90"
-            />
-            <div className="absolute inset-0 bg-forest/25"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/35 to-transparent hidden md:block"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/35 to-transparent md:hidden"></div>
-          </div>
-          <div className="w-full md:w-1/2 bg-forest h-full hidden md:block"></div>
-        </div>
-
-        <div className="relative z-10 container mx-auto max-w-6xl w-full grid md:grid-cols-12 gap-16 items-center">
-          <div className="md:col-span-7 space-y-10 text-center md:text-left">
-            <span className="text-sage tracking-[0.45em] uppercase font-semibold text-[10px] mb-4 block">
-              Sacred Travel · Immersive · May 2027 · Open
-            </span>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] text-cream font-semibold tracking-tight uppercase">
-              PILGRIMAGE <br />
-              <span className="font-serif italic text-sage lowercase font-light tracking-normal block mt-2">France</span>
-            </h1>
-
-            <div className="w-20 h-px bg-sage/30 my-8 mx-auto md:mx-0"></div>
-
-            <div className="space-y-6 max-w-xl mx-auto md:mx-0">
-              <p className="text-2xl md:text-3xl font-serif italic text-cream/95 leading-snug">
-                "Walking the rhythms of the earth, we uncover the ancient Mother Line that beats within our own hearts."
-              </p>
-              <p className="text-base font-light text-cream/70 leading-relaxed font-sans">
-                A deep journey through the lands that hold the Divine Mother — ceremony, sisterhood, and direct experience where the path meets the body.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-6 justify-center md:justify-start pt-6">
-              <a href="#waitlist" className="contents">
-                <Button variant="sage">Join the Waitlist</Button>
-              </a>
-              <Link to="/contact" className="contents">
-                <Button
-                  variant="outline"
-                  className="!border-2 !border-white !text-white bg-transparent hover:!bg-white hover:!text-forest hover:!border-white"
-                >
-                  Enquire Directly
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero
+        eyebrow="Sacred Travel · Immersive · May 2027 · Open"
+        title="Pilgrimage"
+        accent="France"
+        quote={'"Walking the rhythms of the earth, we uncover the ancient Mother Line that beats within our own hearts."'}
+        text="A deep journey through the lands that hold the Divine Mother. Ceremony, sisterhood, and direct experience where the path meets the body."
+        image={{ src: "/_310.jpg", alt: "France pilgrimage" }}
+        actions={
+          <>
+            <a href="#waitlist" className="contents">
+              <Button variant="sage">Join the Waitlist</Button>
+            </a>
+            <Link to="/contact" className="contents">
+              <Button variant="outline" className="!border-2 !border-white !text-white bg-transparent hover:!bg-white hover:!text-forest">
+                Enquire Directly
+              </Button>
+            </Link>
+          </>
+        }
+      />
 
       {/* Long-form intro (content from previous hero layout) */}
-      <section className="bg-paper py-24 md:py-32 px-8 text-ink border-b border-ink/5">
+      <Screen className="bg-paper px-8 text-ink border-b border-ink/5">
         <div className="container mx-auto max-w-5xl">
           <div className="grid lg:grid-cols-12 gap-16 items-start">
             <div className="lg:col-span-5 space-y-8">
@@ -197,12 +164,12 @@ export const FrancePilgrimagePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Screen>
 
       {/* CIRCLE OF THE ROSE - OWN SECTION - WHITE */}
-      <section className="bg-paper py-32 px-8 text-ink border-b border-ink/5">
+      <Screen className="bg-paper px-8 text-ink border-b border-ink/5">
         <div className="container mx-auto">
-          <div className="text-center mb-20">
+          <div className="text-center mb-10">
             <div className="flex justify-center gap-4 mt-6 mb-10">
               <span className="text-[9px] border border-ink/10 px-4 py-1.5 uppercase font-bold text-ink/30 tracking-widest">Late 2027</span>
               <span className="text-[9px] border border-ink/10 px-4 py-1.5 uppercase font-bold text-ink/30 tracking-widest">Waitlist</span>
@@ -233,10 +200,10 @@ export const FrancePilgrimagePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Screen>
 
       {/* QUOTE SECTION - INK (matches footer) */}
-      <section className="bg-ink py-48 relative overflow-hidden">
+      <Screen className="bg-ink relative overflow-hidden">
         <div className="container mx-auto px-8 relative z-10 text-center">
           <FadeIn className="space-y-12 max-w-4xl mx-auto">
             <Star className="w-10 h-10 text-sage/40 mx-auto" />
@@ -250,18 +217,18 @@ export const FrancePilgrimagePage: React.FC = () => {
             </div>
           </FadeIn>
         </div>
-      </section>
+      </Screen>
 
       {/* GUIDES SECTION - WHITE */}
-      <section className="bg-cream py-48 px-8 text-ink border-b border-ink/5">
+      <Screen className="bg-cream px-8 text-ink border-b border-ink/5">
         <div className="container mx-auto">
-          <div className="text-center mb-32">
+          <div className="text-center mb-10">
              <p className="text-forest tracking-[0.4em] uppercase font-bold text-[10px] mb-8">The Wisdom Carriers</p>
              <h2 className="text-6xl md:text-7xl font-serif italic text-ink uppercase">Your <span className="text-forest lowercase font-light">guides.</span></h2>
           </div>
-          <div className="grid lg:grid-cols-2 gap-32">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* AUDE BARRAS */}
-            <FadeIn className="space-y-12 bg-forest/5 p-16 border border-forest/5">
+            <FadeIn className="space-y-12 bg-forest/5 p-8 lg:p-10 border border-forest/5">
                <div className="flex flex-col md:flex-row gap-12 items-center md:items-start text-center md:text-left">
                   <img src="/Aude%20Barras.jpg" className="w-48 h-48 rounded-full object-cover grayscale opacity-80" alt="Aude Barras" />
                   <div className="space-y-4">
@@ -276,7 +243,7 @@ export const FrancePilgrimagePage: React.FC = () => {
             </FadeIn>
 
             {/* MARIA AMIOUNI */}
-            <FadeIn className="space-y-12 bg-forest/5 p-16 border border-forest/5">
+            <FadeIn className="space-y-12 bg-forest/5 p-8 lg:p-10 border border-forest/5">
                <div className="flex flex-col md:flex-row gap-12 items-center md:items-start text-center md:text-left">
                   <img src="/_114.jpg" className="w-48 h-48 rounded-full object-cover grayscale opacity-80" alt="Maria Amiouni" />
                   <div className="space-y-4">
@@ -286,34 +253,34 @@ export const FrancePilgrimagePage: React.FC = () => {
                </div>
                <div className="text-lg font-light text-ink/70 leading-relaxed space-y-6">
                   <p>Maria Amiouni is a spiritual mentor, writer, and teacher devoted to helping others remember their innate wisdom and return to the rhythm of the Earth and the soul.</p>
-                  <p>Through her work—blending Human Design, Gene Keys, Astrology, and Rituals—she creates spaces for transformation, reflection, and renewal.</p>
+                  <p>Through her work, blending Human Design, Gene Keys, Astrology, and Rituals, she creates spaces for transformation, reflection, and renewal.</p>
                   <p>As the founder of The Phoenix Rising Summit and Sacred Spaces, Maria weaves together ancient teachings with modern awareness to guide others through the cycles of life, death, and rebirth.</p>
                   <p>Her approach is rooted in devotion, beauty, and truth, helping you reconnect with your body, align with your purpose, and live from your authentic frequency.</p>
                </div>
             </FadeIn>
           </div>
         </div>
-      </section>
+      </Screen>
 
       {/* PRICING & ROOMS SECTION - GREEN */}
-      <section className="bg-forest py-48 px-8 text-cream relative overflow-hidden">
+      <Screen className="bg-forest px-8 text-cream relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 right-0 w-1/2 h-full bg-sage/[0.02]"></div>
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-sage/5 rounded-full blur-[160px]"></div>
         </div>
         <div className="container mx-auto relative z-10">
-          <FadeIn className="text-center mb-24">
+          <FadeIn className="text-center mb-10">
             <p className="text-sage tracking-[0.4em] uppercase font-semibold text-[10px] mb-8">Investment & Sanctuary</p>
             <h2 className="text-6xl md:text-8xl font-serif italic text-cream uppercase leading-[0.85]">Room <span className="text-sage lowercase font-light">Types.</span></h2>
             <div className="w-24 h-px bg-cream/20 mx-auto mt-12"></div>
           </FadeIn>
 
           {/* Premium pricing cards */}
-          <div className="space-y-4 mb-24">
+          <div className="grid lg:grid-cols-3 gap-4 mb-10">
             {[
-              { name: "Deluxe", sub: "Single Room + Private Bath", full: "TBA", fullMonth: "TBA", featured: false },
-              { name: "Single Occupancy", sub: "Single Room / Shared Bath", full: "TBA", fullMonth: "TBA", featured: false },
-              { name: "Double Occupancy", sub: "Shared Room + Bathroom", full: "TBA", fullMonth: "TBA", featured: true },
+              { name: "Deluxe", sub: "Single Room + Private Bath", featured: false },
+              { name: "Single Occupancy", sub: "Single Room / Shared Bath", featured: false },
+              { name: "Double Occupancy", sub: "Shared Room + Bathroom", featured: true },
             ].map((room, i) => (
               <motion.div
                 key={i}
@@ -321,71 +288,41 @@ export const FrancePilgrimagePage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.1 }}
-                className={`group grid md:grid-cols-12 items-center gap-0 border transition-all duration-700 ${
+                className={`group flex flex-col border transition-all duration-700 ${
                   room.featured
                     ? "border-sage/30 bg-white/5"
                     : "border-cream/10 hover:border-cream/20 hover:bg-white/[0.03]"
                 }`}
               >
-                <div className="md:col-span-5 p-10 md:p-12 border-b md:border-b-0 md:border-r border-cream/10">
+                <div className="flex-1 p-8 border-b border-cream/10">
                   <p className="text-[9px] tracking-[0.4em] uppercase font-semibold text-cream/30 mb-3">0{i+1}</p>
                   <h3 className="text-3xl md:text-4xl font-serif italic text-cream mb-2">{room.name}</h3>
                   <p className="text-[10px] tracking-widest font-semibold text-cream/30">{room.sub}</p>
                 </div>
 
-                <div className="md:col-span-7 p-10 md:p-12">
-                  <p className="text-[9px] tracking-[0.4em] uppercase font-semibold text-cream/40 mb-4">Current investment</p>
-                  <p className="text-4xl md:text-5xl font-serif italic text-cream">{room.full}</p>
-                  <p className="text-[10px] tracking-widest font-semibold text-cream/35 mt-2">{room.fullMonth}</p>
+                <div className="p-8">
+                  <p className="text-xl font-serif italic text-cream/80">Pricing to be announced</p>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          {/* Payment Schedule + Important Dates */}
-          <div className="grid md:grid-cols-2 gap-8">
-            <FadeIn className="border border-cream/10 p-12 space-y-10 bg-white/[0.03]">
-              <h3 className="text-3xl font-serif italic text-sage">Payment Schedule</h3>
-              <div className="space-y-0">
-                {[
-                  { date: "TBA", label: "1st Payment (Sacred Deposit)" },
-                  { date: "TBA", label: "2nd Payment" },
-                  { date: "TBA", label: "Last Payment Due" }
-                ].map((item, i) => (
-                  <div key={i} className="flex justify-between items-center py-6 border-b border-cream/10 last:border-0">
-                    <span className="text-xl font-serif italic text-cream">{item.date}</span>
-                    <span className="text-[10px] uppercase tracking-widest font-semibold text-sage/70">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs font-light text-cream/40 italic leading-relaxed border-t border-cream/10 pt-8">
-                * The first payment serves as a sacred deposit, confirming your place. This deposit is non-refundable.
-              </p>
-            </FadeIn>
-
-            <FadeIn className="border border-cream/10 p-12 space-y-10 bg-white/[0.03]">
-              <h3 className="text-3xl font-serif italic text-sage">Important Dates</h3>
-              <div className="space-y-0">
-                {[
-                  { date: "TBA", label: "Enrolment Closes" },
-                  { date: "TBA", label: "Pilgrimage Begins" }
-                ].map((item, i) => (
-                  <div key={i} className="flex justify-between items-center py-6 border-b border-cream/10 last:border-0">
-                    <span className="text-xl font-serif italic text-cream">{item.date}</span>
-                    <span className="text-[10px] uppercase tracking-widest font-semibold text-sage/70">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
+          <FadeIn className="text-center space-y-8">
+            <p className="text-lg font-light text-cream/70 max-w-xl mx-auto">
+              Dates, pricing and the payment schedule will be shared with the waitlist first.
+            </p>
+            <a href="#waitlist" className="contents">
+              <Button variant="sage">Join the Waitlist</Button>
+            </a>
+          </FadeIn>
         </div>
-      </section>
+      </Screen>
 
       {/* SANCTUARY GALLERY - WHITE */}
       <SanctuaryGallery />
 
       {/* WHAT TO PACK SECTION - INK (matches footer) */}
-      <section className="bg-ink py-48 px-8 text-cream">
+      <Screen className="bg-ink px-8 text-cream">
          <div className="container mx-auto">
             <div className="grid lg:grid-cols-3 gap-24">
                <div className="lg:col-span-1 space-y-12">
@@ -411,12 +348,12 @@ export const FrancePilgrimagePage: React.FC = () => {
                </div>
             </div>
          </div>
-      </section>
+      </Screen>
 
       {/* PILGRIMAGE TESTIMONIALS - WHITE */}
-      <section className="bg-cream py-48 px-8 text-ink">
+      <Screen className="bg-cream px-8 text-ink">
          <div className="container mx-auto">
-            <div className="text-center mb-32">
+            <div className="text-center mb-10">
                <p className="text-forest tracking-[0.4em] uppercase font-bold text-[10px] mb-8">Reflections from the path</p>
                <h2 className="text-6xl md:text-7xl font-serif italic text-ink uppercase">Pilgrim <span className="text-forest lowercase font-light">stories.</span></h2>
             </div>
@@ -439,12 +376,12 @@ export const FrancePilgrimagePage: React.FC = () => {
                    quote: "Walking the enchanted forest of Sainte Baume was a cleansing experience, precious to my heart. Majestically magical, immaculately gorgeous, enchanting and breathtaking!" 
                  }
                ].map((test, i) => (
-                  <FadeIn key={i} className="bg-paper p-16 border border-ink/10 flex flex-col justify-between h-full shadow-sm">
+                  <FadeIn key={i} className="bg-paper p-8 border border-ink/10 flex flex-col justify-between h-full shadow-sm">
                      <div className="space-y-8">
                         <Star className="w-8 h-8 text-forest opacity-40" />
                         <p className="text-2xl font-serif italic text-ink leading-relaxed italic">"{test.quote}"</p>
                      </div>
-                     <div className="pt-16 border-t border-ink/5 mt-16">
+                     <div className="pt-6 border-t border-ink/5 mt-6">
                         <h4 className="text-lg font-serif italic text-forest uppercase">{test.name}</h4>
                         <p className="text-[9px] uppercase tracking-widest font-bold text-ink/40 mt-2">{test.role}</p>
                      </div>
@@ -452,7 +389,7 @@ export const FrancePilgrimagePage: React.FC = () => {
                ))}
             </div>
          </div>
-       </section>
+       </Screen>
 
       <MailingListSection pilgrimageName="France" />
     </main>
