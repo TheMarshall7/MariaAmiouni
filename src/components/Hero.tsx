@@ -8,7 +8,7 @@ type HeroProps = {
   text?: React.ReactNode;
   actions?: React.ReactNode;
   /** Optional photo shown beside the text on desktop and behind it on phones. */
-  image?: { src: string; alt: string; /** Taller crop for desktop, so heads clear the menu. */ desktopSrc?: string };
+  image?: { src: string; alt: string; /** Taller crop for desktop, so heads clear the menu. */ desktopSrc?: string; /** Show the top of the photo on desktop. */ alignTop?: boolean };
   /** Decorative layer behind the text. */
   backdrop?: React.ReactNode;
   /** Small element under the buttons, such as a scroll hint. */
@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ eyebrow, title, accent, quote, text,
           <img
             src={image.src}
             alt={image.alt}
-            className={`hero-photo w-full h-full object-cover grayscale-[12%] ${image.desktopSrc ? "lg:object-top" : ""}`}
+            className={`hero-photo w-full h-full object-cover grayscale-[12%] ${image.desktopSrc || image.alignTop ? "lg:object-top" : ""}`}
           />
         </picture>
       </div>

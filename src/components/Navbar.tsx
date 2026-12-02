@@ -35,21 +35,21 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <nav 
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 px-8 py-6 ${
-          scrolled ? "bg-cream/90 backdrop-blur-md border-b border-ink/5" : "bg-transparent"
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 px-8 ${
+          scrolled ? "py-2.5 bg-cream/90 backdrop-blur-md border-b border-ink/5" : "py-6 bg-transparent"
         }`}
       >
         <div className="container mx-auto flex justify-between items-center">
           <Link
             to="/"
             aria-label="Maria Amiouni, Home"
-            className="relative z-50 flex h-[50px] w-[min(100vw-10rem,240px)] shrink-0 items-center"
+            className={`relative z-50 flex ${scrolled ? "h-[38px]" : "h-[50px]"} w-[min(100vw-10rem,240px)] shrink-0 items-center transition-all duration-500`}
           >
             <img
               src={MAIN_SITE_LOGO_WHITE}
               alt=""
               aria-hidden
-              className={`absolute left-0 top-1/2 z-10 h-[50px] w-auto max-w-[min(100vw-10rem,240px)] -translate-y-1/2 object-contain object-left transition-opacity duration-700 ${
+              className={`absolute left-0 top-1/2 z-10 ${scrolled ? "h-[38px]" : "h-[50px]"} w-auto transition-all max-w-[min(100vw-10rem,240px)] -translate-y-1/2 object-contain object-left transition-opacity duration-700 ${
                 scrolled ? "pointer-events-none opacity-0" : "opacity-100"
               } ${isDarkPage ? "drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]" : ""}`}
               width={240}
@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
               src={MAIN_SITE_LOGO_GREEN}
               alt=""
               aria-hidden
-              className={`relative z-20 h-[50px] w-auto max-w-[min(100vw-10rem,240px)] object-contain object-left transition-opacity duration-700 ${
+              className={`relative z-20 ${scrolled ? "h-[38px]" : "h-[50px]"} w-auto transition-all max-w-[min(100vw-10rem,240px)] object-contain object-left transition-opacity duration-700 ${
                 scrolled ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
               width={240}

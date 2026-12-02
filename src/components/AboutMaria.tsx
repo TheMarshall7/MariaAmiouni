@@ -13,18 +13,18 @@ type AboutMariaProps = {
 
 /** Maria's introduction, shared by the home page and the pilgrimage host section. */
 export const AboutMaria: React.FC<AboutMariaProps> = ({ eyebrow, title, image, condensed }) => (
-  <Screen className="bg-paper">
-    <div className="container mx-auto max-w-7xl px-8">
-      <div className="grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-14 items-center">
+  <Screen className="bg-paper" tail>
+    <div className="container mx-auto max-w-7xl px-8 md:px-12 lg:px-16">
+      <div className="grid md:grid-cols-[6fr_7fr] gap-10 md:gap-10 lg:gap-14 items-center">
         
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative order-2 lg:order-1"
+          className="relative order-2 md:order-1"
         >
           {/* OVAL MASK INSPIRATION */}
-          <div className="aspect-[4/5] md:aspect-square w-full max-w-[min(38rem,84svh)] mx-auto oval-mask overflow-hidden border border-forest/10 bg-cream group shadow-[0_0_100px_rgba(2,69,59,0.12)] transition-all duration-1000">
+          <div className="aspect-[4/5] w-full max-w-[min(34rem,64svh)] mx-auto rounded-[50%] overflow-hidden border border-forest/10 bg-cream group shadow-[0_0_100px_rgba(2,69,59,0.12)] transition-all duration-1000">
             <img 
               src={image} 
               alt="Maria Amiouni" 
@@ -33,7 +33,7 @@ export const AboutMaria: React.FC<AboutMariaProps> = ({ eyebrow, title, image, c
           </div>
         </motion.div>
 
-        <FadeIn className="screen-stack order-1 lg:order-2">
+        <FadeIn className="screen-stack order-1 md:order-2">
           <div className="space-y-3">
             {eyebrow && <p className="text-forest tracking-[0.5em] uppercase font-semibold text-[10px]">{eyebrow}</p>}
             <h2 className="screen-title font-semibold text-ink">{title}</h2>
@@ -54,10 +54,10 @@ export const AboutMaria: React.FC<AboutMariaProps> = ({ eyebrow, title, image, c
             </div>
 
             {!condensed && (
-              <div className="flex flex-wrap gap-3 pt-4 border-t border-ink/5">
-                <span className="text-[9px] tracking-[0.3em] uppercase font-bold border border-ink/10 px-6 py-2 rounded-full text-forest">Human Design Guide</span>
-                <span className="text-[9px] tracking-[0.3em] uppercase font-semibold border border-sage/40 px-6 py-2 rounded-full text-sage">Somatic Mentor</span>
-                <span className="text-[9px] tracking-[0.3em] uppercase font-bold border border-ink/10 px-6 py-2 rounded-full text-ink/60">Space Holder</span>
+              <div className="flex flex-nowrap gap-2 lg:gap-3 pt-4 border-t border-ink/5">
+                <span className="whitespace-nowrap text-[8px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.18em] xl:tracking-[0.3em] uppercase font-bold border border-ink/10 px-3 sm:px-4 xl:px-6 py-2 rounded-full text-forest">Human Design Guide</span>
+                <span className="whitespace-nowrap text-[8px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.18em] xl:tracking-[0.3em] uppercase font-semibold border border-sage/40 px-3 sm:px-4 xl:px-6 py-2 rounded-full text-sage">Somatic Mentor</span>
+                <span className="whitespace-nowrap text-[8px] sm:text-[9px] tracking-[0.12em] sm:tracking-[0.18em] xl:tracking-[0.3em] uppercase font-bold border border-ink/10 px-3 sm:px-4 xl:px-6 py-2 rounded-full text-ink/60">Space Holder</span>
               </div>
             )}
           </div>

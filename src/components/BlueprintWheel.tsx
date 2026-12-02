@@ -11,7 +11,7 @@ const labels = [
 ];
 
 export const BlueprintWheel: React.FC = () => (
-  <div className="relative aspect-square w-full max-w-[32rem] mx-auto">
+  <div className="relative aspect-square w-full max-w-[38rem] mx-auto">
     {/* A single hairline ring */}
     <div aria-hidden className="absolute inset-[6%] rounded-full border border-forest/20" />
 

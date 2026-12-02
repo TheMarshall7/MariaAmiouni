@@ -8,6 +8,7 @@ import { INNER_LIBRARY_CONTENTS } from "../constants/innerLibrary";
 import { Button, FadeIn } from "../components/Common";
 import { INSTAGRAM_FEED_EMBED_URL } from "../constants/ghl";
 import { Screen } from "../components/Screen";
+import { FloatingSpecks } from "../components/FloatingSpecks";
 
 
 export const MentorshipPage: React.FC = () => (
@@ -31,33 +32,30 @@ export const MentorshipPage: React.FC = () => (
       }
     />
 
-    <Screen id="container" className="bg-forest px-6 sm:px-8 text-cream" tail>
+    <Screen id="container" className="bg-paper px-6 sm:px-8 text-ink" tail>
       <div className="container mx-auto max-w-6xl">
-        <FadeIn className="text-center space-y-6 mb-12">
-          <h2 className="text-5xl md:text-7xl font-semibold uppercase">
-            The deepest <span className="font-serif italic text-sage lowercase font-light">container I hold.</span>
-          </h2>
-          <p className="max-w-3xl mx-auto text-lg md:text-xl font-light leading-relaxed text-cream/80 text-pretty">
-            We work together over time through your Human Design, Gene Keys, somatic practice and Energy Healing to unravel the patterns that have kept you circling, and rebuild from the truth of who you actually are.
-          </p>
-        </FadeIn>
-
-        <div className="grid lg:grid-cols-[5fr_7fr] gap-6 items-stretch">
-          <div className="relative min-h-[360px] overflow-hidden rounded-sm">
+        <div className="grid md:grid-cols-[5fr_6fr] gap-10 md:gap-12 lg:gap-20 items-center">
+          <div className="relative aspect-[4/5] w-full max-w-[min(30rem,70svh)] mx-auto overflow-hidden rounded-sm">
             <img src="/_401.jpg" className="absolute inset-0 w-full h-full object-cover grayscale-[10%]" alt="Maria Amiouni" />
           </div>
 
-          <FadeIn className="rounded-sm border border-cream/15 bg-cream/[0.05] p-8 md:p-12 flex flex-col justify-between gap-10">
-            <ul>
+          <FadeIn className="airy-stack">
+            <h2 className="text-4xl md:text-5xl xl:text-6xl font-semibold uppercase leading-[1.05]">
+              The deepest <span className="block font-serif italic text-forest normal-case font-light">container I hold.</span>
+            </h2>
+            <p className="text-lg font-light leading-relaxed text-ink/80 text-pretty max-w-xl">
+              We work together over time through your Human Design, Gene Keys, somatic practice and Energy Healing to unravel the patterns that have kept you circling, and rebuild from the truth of who you actually are.
+            </p>
+            <ul className="border-t border-ink/10">
               {["Customized 3 and 6 month containers", "Bi-monthly 60-minute immersion sessions", "Access to Inner Library", "WhatsApp support for ongoing integration", "Bespoke somatic practices and ritual guides"].map((item, i) => (
-                <li key={item} className="flex items-baseline gap-6 border-b border-cream/10 py-4 first:pt-0 last:border-b-0">
-                  <span className="text-2xl font-serif italic text-sage w-9 shrink-0">0{i + 1}</span>
-                  <span className="text-lg font-light text-cream/90">{item}</span>
+                <li key={item} className="flex items-baseline gap-5 border-b border-ink/10 py-3.5">
+                  <span className="text-xl font-serif italic text-forest/70 w-8 shrink-0">0{i + 1}</span>
+                  <span className="text-base md:text-lg font-light text-ink/85">{item}</span>
                 </li>
               ))}
             </ul>
             <Link to="/booking/unhookable" className="contents">
-              <Button variant="sage" className="self-start">Book a Meeting</Button>
+              <Button variant="primary" className="self-start">Book a Meeting</Button>
             </Link>
           </FadeIn>
         </div>
@@ -65,47 +63,41 @@ export const MentorshipPage: React.FC = () => (
     </Screen>
 
     {/* INNER LIBRARY */}
-    <Screen className="bg-paper px-8 text-ink border-y border-ink/5">
-      <div className="container mx-auto max-w-4xl">
-        <FadeIn className="space-y-12 md:space-y-8">
-          <div className="text-center space-y-6">
-            <p className="text-ink/50 tracking-[0.45em] uppercase font-semibold text-[10px]">Included in 1:1</p>
-            <h2 className="text-4xl md:text-6xl font-semibold text-ink uppercase leading-tight">
-              Access to{" "}
-              <span className="font-serif italic text-forest lowercase font-light tracking-normal">Inner Library</span>
-            </h2>
-            <div className="w-24 h-px bg-ink/15 mx-auto" />
-          </div>
+    <Screen className="bg-forest px-6 sm:px-8 text-cream" tail>
+      <div className="container mx-auto max-w-6xl">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <FadeIn className="airy-stack">
+            <div className="space-y-5">
+              <p className="text-sage tracking-[0.45em] uppercase font-semibold text-[10px]">Included in 1:1</p>
+              <h2 className="text-4xl md:text-5xl xl:text-6xl font-semibold text-cream uppercase leading-[1.05]">
+                Access to <span className="block font-serif italic text-sage lowercase font-light tracking-normal">Inner Library</span>
+              </h2>
+            </div>
+            <div className="space-y-5 text-lg font-light text-cream/90 leading-relaxed text-pretty">
+              <p>This is a living, evolving library created exclusively for those in my 1:1 containers.</p>
+              <p>It is not a course to complete, nor a checklist to move through. Within this library, you&apos;ll find a growing collection of:</p>
+            </div>
+          </FadeIn>
 
-          <div className="space-y-8 text-lg font-light text-ink/75 leading-relaxed">
-            <p>
-              This is a living, evolving library created exclusively for those in my 1:1 containers.
+          <div className="flex flex-col gap-8">
+            <ul className="flex flex-col gap-3">
+              {INNER_LIBRARY_CONTENTS.map((item, i) => (
+                <li key={item} className="flex items-center gap-5 rounded-sm bg-cream px-6 py-5 text-forest shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]">
+                  <span className="text-xl font-serif italic text-forest/60 w-7 shrink-0">0{i + 1}</span>
+                  <span className="text-sm md:text-base uppercase tracking-[0.18em] font-semibold">{item}</span>
+                  <BookOpen aria-hidden className="ml-auto w-4 h-4 shrink-0 text-forest/50" strokeWidth={1.25} />
+                </li>
+              ))}
+            </ul>
+            <p className="border-l-2 border-sage pl-6 font-serif italic text-lg md:text-xl text-cream leading-snug text-pretty">
+              New offerings will be added regularly, reflecting the questions, thresholds, and initiations that naturally arise in the 1:1 work.
             </p>
-            <p>
-              It is not a course to complete, nor a checklist to move through. Within this library, you&apos;ll find a growing collection of:
-            </p>
           </div>
-
-          <ul className="space-y-0 border border-ink/10 bg-white/60">
-            {INNER_LIBRARY_CONTENTS.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-5 px-8 py-4 border-b border-ink/10 last:border-b-0"
-              >
-                <BookOpen className="w-4 h-4 text-forest shrink-0 mt-1" strokeWidth={1.25} />
-                <span className="text-sm md:text-base uppercase tracking-widest font-medium text-ink/85">{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="text-lg font-light text-ink/70 leading-relaxed text-center max-w-2xl mx-auto italic">
-            New offerings will be added regularly, reflecting the questions, thresholds, and initiations that naturally arise in the 1:1 work.
-          </p>
-        </FadeIn>
+        </div>
       </div>
     </Screen>
 
-    <Screen className="bg-white px-8 text-ink" tail>
+    <section className="bg-white px-6 sm:px-8 pt-32 pb-28 text-ink">
       <div className="container mx-auto">
         <div className="text-center mb-10 md:mb-12">
           <p className="text-ink/50 tracking-[0.45em] uppercase font-semibold text-[10px] mb-8">Client reflections</p>
@@ -120,7 +112,7 @@ export const MentorshipPage: React.FC = () => (
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
           {[
             {
               category: "Energy work",
@@ -142,32 +134,37 @@ export const MentorshipPage: React.FC = () => (
               quote:
                 "It was a pleasure meeting with you and listening to you validated a lot of things that I thought were normal in me as a person. Connecting the dots helps me adjust even more and seeing things clearly now. The future is bright.",
             },
-          ].map((t, i) => (
+          ].map((t, i) => {
+            const shade = [
+              "bg-[#175a49] text-cream",
+              "bg-[#bad2ca] text-[#04332A]",
+              "bg-[#4f6a47] text-cream",
+              "bg-[#dce6d3] text-[#04332A]",
+            ][i % 4];
+            return (
             <FadeIn
               key={i}
-              className="bg-paper text-ink p-8 border border-ink/10 flex flex-col justify-between min-h-[280px] shadow-sm"
+              className={`premium-card rounded-sm p-8 lg:p-12 flex flex-col justify-between min-h-[280px] lg:min-h-[360px] ${shade}`}
             >
               <div className="flex items-start justify-between gap-4 mb-8">
-                <span className="text-[10px] tracking-[0.35em] uppercase font-bold text-forest/80">{t.category}</span>
-                <Star className="w-6 h-6 shrink-0 text-forest/40 fill-transparent" strokeWidth={1.1} />
+                <span className="text-[10px] tracking-[0.35em] uppercase font-bold opacity-80">{t.category}</span>
+                <Star className="w-6 h-6 shrink-0 opacity-50 fill-transparent" strokeWidth={1.1} />
               </div>
-              <p className="text-base md:text-lg font-light leading-relaxed text-ink/85 flex-1">{t.quote}</p>
-              <div className="pt-10 mt-auto border-t border-ink/10">
-                <p className="text-[10px] tracking-[0.35em] uppercase font-bold text-ink/45">Anonymous</p>
+              <p className="text-base md:text-lg lg:text-xl font-light leading-relaxed opacity-90 flex-1">{t.quote}</p>
+              <div className="pt-10 mt-auto border-t border-current/20">
+                <p className="text-[10px] tracking-[0.35em] uppercase font-bold opacity-60">Anonymous</p>
               </div>
             </FadeIn>
-          ))}
+            );
+          })}
         </div>
       </div>
-    </Screen>
+    </section>
 
     <OfferingsSection />
 
     {/* LET'S BE FRIENDS GALLERY */}
-    <Screen className="bg-[#012e27] text-cream relative overflow-hidden" tail>
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sage/10 rounded-full blur-[160px]"></div>
-      </div>
+    <Screen className="bg-[#012f27] text-cream relative overflow-hidden -mt-px" tail>
 
       <div className="container mx-auto px-8 relative z-10">
         <div className="text-center mb-12">
@@ -220,6 +217,7 @@ export const MentorshipPage: React.FC = () => (
           )}
         </div>
       </div>
+      <FloatingSpecks tone="light" count={22} spread={20} />
     </Screen>
   </main>
 );
